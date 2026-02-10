@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contenus
+{% endblock %}
+
+{% block body %}
+	<h1>Liste des contenus</h1>
+
+	<table class="table table-hover">
+		<thead>
+			<tr>
+				<th scope="col">Titre</th>
+				<th scope="col">Description</th>
+				<th scope="col">Type</th>
+				<th scope="col">Auteur</th>
+				<th scope="col">Image</th>
+				<th scope="col">Année de publication</th>
+				<th scope="col">Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for contenu in contenus %}
+				<tr class="table-active">
+					<th scope="row">{{ contenu.titre }}</th>
+					<td>{{ contenu.description }}</td>
+					<td>{{ contenu.type.name }}</td>
+					<td>{{ contenu.auteur }}</td>
+					<td>{{ contenu.image }}</td>
+					<td>{{ contenu.anneePublication }}</td>
+					<td>
+						<a class="btn btn-primary btn-sm" href="{{ path('edit_contenu', { 'id': contenu.id }) }}">Editer</a>
+						<a class="btn btn-warning btn-sm" href="{{ path('del_contenu', { 'id': contenu.id }) }}">Effacer</a>
+					</td>
+				</tr>
+			{% else %}
+				<tr class="table-active">
+					<td>Aucune donnée enregistrée</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<a class="btn btn-primary" href="{{ path('new_contenu') }}">Ajouter du contenu</a>
+
+{% endblock %}
