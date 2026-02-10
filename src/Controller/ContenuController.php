@@ -71,4 +71,12 @@ final class ContenuController extends AbstractController
             'contenu' => $contenu
         ]);
     }
+
+    #[Route('/contenusByCategorie', 'cat_contenu')]
+    public function contenusByCategorie()
+    {
+        return $this->render('contenu/show.html.twig', [
+            'contenu' => $contenu
+        ]);
+    }
 }
